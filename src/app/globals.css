@@ -1,18 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
 @theme {
-  --color-accent: #6366f1;
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
-  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.08);
+  /* Minimal color palette */
+  --color-accent: #3b82f6;
+  --color-accent-light: #60a5fa;
+  
+  /* Soft shadows - never heavy */
+  --shadow-soft: 0 2px 10px -3px rgba(6, 81, 237, 0.1);
+  --shadow-lift: 0 8px 20px -4px rgba(6, 81, 237, 0.12);
 }
 
 @layer base {
   body {
     font-feature-settings: "rlig" 1, "calt" 1;
     color: rgb(15 23 42);
+    background: #ffffff;
   }
   
   html {
@@ -21,17 +24,18 @@
 }
 
 @layer utilities {
+  /* Glassmorphism - subtle */
   .glass {
-    backdrop-filter: blur(8px);
     background: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
   
   .shadow-soft {
     box-shadow: var(--shadow-soft);
   }
   
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
   }
 }

@@ -1,184 +1,96 @@
 "use client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 export default function Pricing() {
   const plans = [
     {
       name: "Starter",
       price: "0",
-      description: "Perfect for small teams getting started",
-      features: [
-        "Up to 5 team members",
-        "10 GB storage",
-        "Basic analytics",
-        "Email support",
-        "Mobile app access",
-      ],
-      cta: "Get Started",
-      popular: false,
+      desc: "For small teams",
+      features: ["5 team members", "10 GB storage", "Basic analytics", "Email support"],
     },
     {
-      name: "Professional",
+      name: "Pro",
       price: "29",
-      description: "For growing teams with advanced needs",
+      desc: "For growing teams",
       features: [
-        "Unlimited team members",
+        "Unlimited members",
         "100 GB storage",
-        "Advanced analytics & reports",
+        "Advanced analytics",
         "Priority support",
         "Custom workflows",
-        "API access",
-        "Advanced security",
       ],
-      cta: "Start Free Trial",
       popular: true,
     },
     {
       name: "Enterprise",
       price: "99",
-      description: "For large organizations at scale",
+      desc: "For large orgs",
       features: [
-        "Everything in Professional",
+        "Everything in Pro",
         "Unlimited storage",
-        "Dedicated account manager",
-        "24/7 phone support",
-        "Custom integrations",
+        "Dedicated manager",
+        "24/7 support",
         "SLA guarantee",
-        "Advanced permissions",
       ],
-      cta: "Contact Sales",
-      popular: false,
     },
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20" />
-        <div className="absolute bottom-20 right-10 w-72 h-72 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20" />
+    <section className="py-20 px-4 bg-slate-50" id="pricing">
+      <div className="max-w-5xl mx-auto text-center mb-12">
+        <h2 className="text-4xl font-bold text-slate-900 mb-4">Simple pricing</h2>
+        <p className="text-slate-600">Choose the plan that fits your team.</p>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <Badge className="mb-4 bg-indigo-50 text-indigo-700 border-indigo-200">
-            Pricing
-          </Badge>
-          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Simple, transparent pricing
-          </h2>
-          <p className="text-lg text-slate-600">
-            Choose the perfect plan for your team. Always know what you'll pay.
-          </p>
-        </div>
+      <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+        {plans.map((plan, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            whileHover={{ y: -5 }}
+            className={`relative p-8 bg-white rounded-3xl border ${
+              plan.popular ? "border-blue-200 shadow-lift" : "border-slate-100 shadow-soft"
+            }`}
+          >
+            {plan.popular && (
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
+                Popular
+              </span>
+            )}
 
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {plans.map((plan, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="relative"
+            <h3 className="text-xl font-bold text-slate-900 mb-1">{plan.name}</h3>
+            <p className="text-slate-500 text-sm mb-4">{plan.desc}</p>
+
+            <div className="mb-6">
+              <span className="text-5xl font-bold text-slate-900">${plan.price}</span>
+              <span className="text-slate-500 ml-1">/mo</span>
+            </div>
+
+            <ul className="space-y-3 mb-8">
+              {plan.features.map((feature, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-sm text-slate-600">
+                  <Check className="w-5 h-5 text-blue-600 flex-shrink-0" strokeWidth={2} />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <button
+              className={`w-full py-3 rounded-full font-medium transition-all ${
+                plan.popular
+                  ? "bg-slate-900 text-white hover:bg-slate-800"
+                  : "bg-slate-100 text-slate-900 hover:bg-slate-200"
+              }`}
             >
-              {/* Popular Badge */}
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
-                  <Badge className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white border-0 px-4 py-1 shadow-glow">
-                    <Sparkles className="w-3 h-3 mr-1" />
-                    Most Popular
-                  </Badge>
-                </div>
-              )}
-
-              <Card
-                className={`h-full ${
-                  plan.popular
-                    ? "border-2 border-indigo-200 shadow-lift"
-                    : "border-slate-200"
-                }`}
-              >
-                <CardHeader className="pb-8 pt-8">
-                  <CardTitle className="text-2xl font-bold text-slate-900">
-                    {plan.name}
-                  </CardTitle>
-                  <p className="text-slate-600 mt-2">{plan.description}</p>
-                  
-                  {/* Price */}
-                  <div className="mt-6">
-                    <span className="text-5xl font-bold text-slate-900">
-                      ${plan.price}
-                    </span>
-                    <span className="text-slate-600 ml-2">/month</span>
-                  </div>
-                </CardHeader>
-
-                <CardContent className="space-y-6">
-                  {/* Features List */}
-                  <ul className="space-y-4">
-                    {plan.features.map((feature, idx) => (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: idx * 0.05 }}
-                        className="flex items-start gap-3"
-                      >
-                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center mt-0.5">
-                          <Check className="w-3 h-3 text-indigo-600" />
-                        </div>
-                        <span className="text-slate-600">{feature}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-
-                  {/* CTA Button */}
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="pt-4"
-                  >
-                    <Button
-                      className={`w-full h-12 ${
-                        plan.popular
-                          ? "bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 shadow-glow"
-                          : ""
-                      }`}
-                      variant={plan.popular ? "default" : "outline"}
-                    >
-                      {plan.cta}
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
-          <p className="text-slate-600">
-            Need a custom plan?{" "}
-            <a href="#" className="text-indigo-600 hover:text-indigo-700 font-medium underline">
-              Contact our sales team
-            </a>
-          </p>
-        </motion.div>
+              Get Started
+            </button>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

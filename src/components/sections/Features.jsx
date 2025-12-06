@@ -1,142 +1,106 @@
 "use client";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { 
-  Zap, 
-  Users, 
-  BarChart3, 
-  Lock, 
-  Sparkles, 
-  Workflow 
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { Layers, Zap, Shield, Globe, BarChart3, Users } from "lucide-react";
+
+const BentoCard = ({ title, desc, icon: Icon, className, delay }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5, delay }}
+    whileHover={{ y: -5 }}
+    className={`group relative p-6 bg-white border border-slate-100 rounded-3xl shadow-soft overflow-hidden flex flex-col justify-between ${className}`}
+  >
+    {/* Subtle background glow */}
+    <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-slate-50 blur-3xl opacity-50 group-hover:bg-blue-50 transition-colors duration-500" />
+
+    <div className="relative z-10">
+      <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+        <Icon className="w-6 h-6 text-slate-700" strokeWidth={1.5} />
+      </div>
+      <h3 className="text-lg font-semibold text-slate-900 mb-2">{title}</h3>
+      <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+    </div>
+  </motion.div>
+);
+
+// Story SVG with animated path
+const StoryLine = () => (
+  <div className="w-full h-full flex items-center justify-center">
+    <svg width="200" height="100" viewBox="0 0 200 100" className="opacity-50">
+      <motion.path
+        d="M 10 50 Q 100 10 190 50"
+        fill="transparent"
+        stroke="#cbd5e1"
+        strokeWidth="2"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        transition={{ duration: 2, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx="10"
+        cy="50"
+        r="4"
+        fill="#3b82f6"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        transition={{ delay: 0.2 }}
+      />
+      <motion.circle
+        cx="190"
+        cy="50"
+        r="4"
+        fill="#3b82f6"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        transition={{ delay: 1.8 }}
+      />
+    </svg>
+  </div>
+);
 
 export default function Features() {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const y = useTransform(scrollYProgress, [0, 0.2], [100, 0]);
-
-  const features = [
-    {
-      icon: <Zap className="w-6 h-6" />,
-      title: "Lightning Fast",
-      description: "Built for speed with optimized performance",
-      color: "from-yellow-400 to-orange-500",
-      span: "md:col-span-1",
-    },
-    {
-      icon: <Users className="w-6 h-6" />,
-      title: "Real-time Collaboration",
-      description: "Work together seamlessly with your team in real-time",
-      color: "from-blue-400 to-cyan-500",
-      span: "md:col-span-2",
-    },
-    {
-      icon: <BarChart3 className="w-6 h-6" />,
-      title: "Analytics Dashboard",
-      description: "Track progress with beautiful insights",
-      color: "from-purple-400 to-pink-500",
-      span: "md:col-span-2",
-    },
-    {
-      icon: <Lock className="w-6 h-6" />,
-      title: "Enterprise Security",
-      description: "Bank-level encryption",
-      color: "from-green-400 to-emerald-500",
-      span: "md:col-span-1",
-    },
-    {
-      icon: <Sparkles className="w-6 h-6" />,
-      title: "AI-Powered Suggestions",
-      description: "Smart automation that learns from your workflow",
-      color: "from-indigo-400 to-purple-500",
-      span: "md:col-span-1",
-    },
-    {
-      icon: <Workflow className="w-6 h-6" />,
-      title: "Custom Workflows",
-      description: "Build automation that fits your process",
-      color: "from-rose-400 to-red-500",
-      span: "md:col-span-2",
-    },
-  ];
-
   return (
-    <section ref={containerRef} className="py-24 bg-white">
-      <motion.div 
-        style={{ opacity, y }}
-        className="container mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        {/* Section Header */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <Badge className="mb-4 bg-indigo-50 text-indigo-700 border-indigo-200">
-            Features
-          </Badge>
-          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-            Everything you need to
-            <span className="block bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
-              scale your team
-            </span>
-          </h2>
-          <p className="text-lg text-slate-600">
-            Powerful features designed to help teams collaborate and ship faster
-          </p>
+    <section className="px-4 max-w-6xl mx-auto mt-10 mb-20" id="features">
+      <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 h-auto md:h-[600px]">
+        {/* Large Card (Left) */}
+        <BentoCard
+          title="Unified Workflow"
+          desc="Connect your tools in one calm, organized space. No clutter, just focus."
+          icon={Layers}
+          className="md:col-span-1 md:row-span-2 bg-slate-50"
+          delay={0.1}
+        />
+
+        {/* Wide Cards (Top Right) */}
+        <div className="md:col-span-2 md:row-span-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <BentoCard
+            title="Real-time Sync"
+            desc="Updates happen instantly across all devices."
+            icon={Zap}
+            delay={0.2}
+          />
+          <div className="relative bg-blue-600 text-white p-6 rounded-3xl overflow-hidden flex flex-col justify-center items-center shadow-soft">
+            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNhKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-20" />
+            <StoryLine />
+            <p className="relative z-10 text-blue-100 text-sm mt-2">Visual Storytelling</p>
+          </div>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl mx-auto">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={feature.span}
-            >
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <Card className="h-full border-slate-200 hover:border-indigo-200 transition-colors overflow-hidden group cursor-pointer">
-                  <CardContent className="p-8">
-                    {/* Icon with gradient background */}
-                    <motion.div
-                      whileHover={{ rotate: 5, scale: 1.1 }}
-                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center text-white mb-6 shadow-lg`}
-                    >
-                      {feature.icon}
-                    </motion.div>
-
-                    {/* Content */}
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
-                      {feature.title}
-                    </h3>
-                    <p className="text-slate-600 leading-relaxed">
-                      {feature.description}
-                    </p>
-
-                    {/* Hover gradient line */}
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "100%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: index * 0.1 }}
-                      className={`h-1 bg-gradient-to-r ${feature.color} mt-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity`}
-                    />
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+        {/* Small Cards (Bottom Right) */}
+        <BentoCard
+          title="Secure by Default"
+          desc="Enterprise grade encryption built-in."
+          icon={Shield}
+          delay={0.3}
+        />
+        <BentoCard
+          title="Global Edge"
+          desc="Deployed to 35+ regions worldwide."
+          icon={Globe}
+          delay={0.4}
+        />
+      </div>
     </section>
   );
 }
